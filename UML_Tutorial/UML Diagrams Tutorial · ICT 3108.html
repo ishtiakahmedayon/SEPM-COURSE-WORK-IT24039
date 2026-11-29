@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UML Diagrams Tutorial · ICT 3108</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fffefa;--ink:#1d2a22;--mute:#44524a;--acc:#436b50;--acc2:#a1633f;--line:#cfd6c6;--soft:#e6eddf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171e1a;--card:#202a24;--ink:#eef3ec;--mute:#bfcdc3;--acc:#a3cfae;--acc2:#e3a57c;--line:#3b4a40;--soft:#26352c}}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:32px 20px 20px;max-width:1000px;margin:auto}
+.tag{display:inline-block;background:var(--acc);color:var(--card);font-weight:700;font-size:13px;letter-spacing:.06em;padding:4px 10px;border-radius:4px}
+h1{font:700 clamp(30px,5vw,46px)/1.15 Georgia,serif;margin:12px 0 6px}
+.sub{color:var(--mute);margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+nav button{font:600 16px system-ui;background:none;border:0;border-bottom:4px solid transparent;color:var(--mute);padding:14px 16px;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--acc);border-color:var(--acc)}
+main{max-width:1000px;margin:auto;padding:24px 20px 60px}
+.pane{display:none}.pane.on{display:block}
+.hero{background:var(--soft);border-left:6px solid var(--acc);padding:18px 22px;border-radius:6px;margin-bottom:18px}
+.hero h2{font:700 28px Georgia,serif;margin:0 0 6px}.hero p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips span{border:2px solid var(--acc);color:var(--acc);font-weight:600;font-size:14px;padding:3px 12px;border-radius:99px}
+details{background:var(--card);border:1.5px solid var(--line);border-radius:8px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 18px}
+details>div{padding:0 18px 16px}
+h4{margin:18px 0 6px;color:var(--acc);font-size:17px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+code{font-family:ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 6px;border-radius:4px;font-size:.92em}
+pre{background:#1d2822;color:#e9f1ea;padding:16px;border-radius:8px;overflow-x:auto;font:14.5px/1.55 ui-monospace,Consolas,monospace;margin:8px 0}
+pre code{background:none;padding:0}
+.fig{overflow-x:auto;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}
+.fig svg{min-width:720px;width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font:13.5px system-ui}svg .h{font-weight:700}
+svg .b{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+svg .l{stroke:var(--ink);stroke-width:1.6;fill:none}svg .d{stroke-dasharray:6 4}
+svg .f{fill:var(--ink)}svg .o{fill:none;stroke:var(--acc2);stroke-width:1.6}
+marker path{fill:var(--ink)}
+.note{color:var(--mute);font-size:15px}
+footer{text-align:center;color:var(--mute);border-top:2px solid var(--line);padding:20px;font-size:15px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8z"/></marker></defs></svg>
+<header>
+<span class="tag">ICT 3108 · SOFTWARE ENGINEERING AND PROJECT MANAGEMENT · MBSTU</span>
+<h1>Software Modeling – UML: A Practical Tutorial</h1>
+<p class="sub">Course Teacher: Dr. Ziaur Rahman · Prepared by: Ishtiak Ahmed Ayon · Example system: Course Registration</p>
+</header>
+<nav id="nav">
+<button data-t="basics" class="on">Basics</button>
+<button data-t="ex1">Example 1 · Class</button>
+<button data-t="ex2">Example 2 · Sequence</button>
+<button data-t="ex3">Example 3 · State</button>
+</nav>
+<main>
+
+<section class="pane on" id="basics">
+<div class="hero"><h2>UML Theory with Examples</h2><p>The Unified Modeling Language is a standard notation for drawing what software must do, what it is made of, and how it behaves.</p></div>
+<div class="chips"><span>6 diagram types</span><span>Notation + Java mapping</span><span>Source: Lethbridge &amp; Laganière</span></div>
+
+<details open><summary>1. What is UML and why use it?</summary><div>
+<p>UML lets a team agree on a design before writing code. A model is cheaper to change than code, and each diagram answers one question. Three views are used together: <b>requirements</b> (what the system does), <b>structure</b> (what it is made of) and <b>behaviour</b> (how it acts over time).</p>
+<div class="tw"><table><tr><th>Diagram</th><th>Shows</th><th>Question it answers</th></tr>
+<tr><td>Use case</td><td>Actors and system functions</td><td>What can users do?</td></tr>
+<tr><td>Package</td><td>Groups and dependencies</td><td>How is the system layered?</td></tr>
+<tr><td>Class</td><td>Classes and relationships</td><td>What are the parts?</td></tr>
+<tr><td>Sequence</td><td>Messages between objects over time</td><td>How do objects realise one use case?</td></tr>
+<tr><td>State</td><td>States and transitions of one object</td><td>How does it change over its life?</td></tr>
+<tr><td>Activity</td><td>Workflow with decisions and concurrency</td><td>What are the steps of a process?</td></tr></table></div></div></details>
+
+<details><summary>2. Use case diagrams</summary><div>
+<div class="tw"><table><tr><th>Element</th><th>Notation</th><th>Example</th></tr>
+<tr><td>Actor</td><td>Stick figure; a role outside the system</td><td>Customer, Dispatcher</td></tr>
+<tr><td>Use case</td><td>Ellipse; one function</td><td>PlaceOrder, CancelOrder</td></tr>
+<tr><td>System boundary</td><td>Rectangle with the system name</td><td>Mail order system</td></tr>
+<tr><td>Communication</td><td>Plain line actor–use case</td><td>Customer – CheckOrderStatus</td></tr>
+<tr><td>Generalization</td><td>Hollow triangle</td><td>"Open file" ← "Open file by browsing"; SystemAdministrator ← OrdinaryUser</td></tr>
+<tr><td>«include»</td><td>Dashed arrow to a reused part of the normal flow</td><td>Open file by browsing → Browse for file</td></tr>
+<tr><td>«extend»</td><td>Dashed arrow from an optional branching flow</td><td>Attempt to open file that does not exist → Open file by typing name</td></tr></table></div>
+<h4>Use case description template</h4>
+<p>Name, unique ID, actors, preconditions (state before), flow of events (numbered steps), postconditions (state after), alternative flows. Example, <b>PayVAT (UC1)</b>: actors Company and Government; precondition: end of a business quarter; flow: company starts it, system computes VAT owed, system sends an electronic payment; postcondition: the Government receives the correct amount.</p>
+<h4>Branching</h4>
+<p>A branch <b>in the normal process</b> is written as an <code>If</code> inside the flow (ManageBasket: "If the Customer selects delete item, the system removes the item"). A branch that can happen <b>at any time</b> becomes an <i>alternative flow</i> ("At any time the Customer may leave the system"). Use <code>For</code>/<code>While</code> rarely (e.g. "While the Customer is browsing, the system plays background music").</p>
+<p class="note">Rule of thumb: <b>include</b> when a piece of the normal flow is complex or reused; <b>extend</b> when a branching flow is complex or reused.</p></div></details>
+
+<details><summary>3. Package diagrams</summary><div>
+<p>A package is a folder-like box that groups classes or other packages. A <b>dependency</b> (dashed arrow) from A to B means A uses functionality of B, so changing B may affect A.</p>
+<p>Example: <code>AddressBookView → AddressBookControl → AddressBookModel</code>, and the view also depends on the model. In Java each package is a real <code>package</code>:</p>
+<pre><code>package addressbook.model;     // no dependencies on view or control
+package addressbook.control;   // imports addressbook.model
+package addressbook.view;      // imports control and model</code></pre>
+<p class="note">Fewer and one-directional dependencies make a system easier to change.</p></div></details>
+
+<details><summary>4. Class diagrams</summary><div>
+<h4>Class box</h4>
+<p>Three compartments: name, attributes, operations. Operation syntax: <code>operationName(parameterName: parameterType …): returnType</code>. Visibility: <code>+</code> public, <code>-</code> private, <code>#</code> protected.</p>
+<pre><code>Rectangle
+- height: int
+- width: int
++ getArea(): int
++ resize(h: int, w: int)</code></pre>
+<h4>Associations and multiplicity</h4>
+<div class="tw"><table><tr><th>Diagram</th><th>Reads as</th></tr>
+<tr><td>Employee * — 1 Company</td><td>Many employees work for one company</td></tr>
+<tr><td>AdministrativeAssistant * — 1..* Manager</td><td>Each assistant supports one or more managers</td></tr>
+<tr><td>Office 0..1 — * Employee</td><td>An employee has at most one office</td></tr>
+<tr><td>Person 0,3..8 — * BoardOfDirectors</td><td>A board has 0 or 3 to 8 members</td></tr></table></div>
+<p>Associations can carry a <b>name</b> (<code>worksFor</code>) and <b>roles</b> near the ends (<code>supervisor</code>). A <b>reflexive</b> association links a class to itself (Course has <i>prerequisite</i> and <i>successor</i> courses). An arrow limits <b>direction</b>: Day → Note means Day objects hold references to Note objects.</p>
+<h4>Aggregation (shared part)</h4>
+<pre><code>class Order { private Address addr; Order(Address a) { addr = a; } }
+Address a = new Address();
+Order o1 = new Order(a);   // two orders share one address
+Order o2 = new Order(a);</code></pre>
+<h4>Composition (owned part)</h4>
+<pre><code>class Building {
+    private Room livingRoom;
+    Building() { livingRoom = new Room(); }   // whole creates the part
+    // no getter that leaks the Room
+}</code></pre>
+<h4>Generalization and interfaces</h4>
+<pre><code>class Animal {}
+class AquaticAnimal extends Animal {}      // discriminator: habitat
+class LandAnimal extends Animal {}
+
+interface Cashier { void withdraw(); void deposit(); }
+class Employee extends Person implements Cashier { ... }
+class ATM extends Machine implements Cashier { ... }</code></pre>
+<p class="note">Employee and ATM are unrelated by inheritance, yet both play the "cashier" role through the interface contract.</p></div></details>
+
+<details><summary>5. Sequence diagrams</summary><div>
+<p>A class diagram does not show how objects collaborate. A sequence diagram does, for one scenario. Objects are boxes on top; time flows down their dashed <b>lifelines</b>; a rectangle on a lifeline is a method execution; arrows are messages.</p>
+<div class="tw"><table><tr><th>Fragment</th><th>Meaning</th><th>Code equivalent</th></tr>
+<tr><td><code>opt [cond]</code></td><td>Runs only if the guard is true</td><td><code>if</code></td></tr>
+<tr><td><code>alt [c1] … [else]</code></td><td>One of several branches</td><td><code>if / else if / else</code></td></tr>
+<tr><td><code>loop 0..n</code></td><td>Repeat</td><td><code>for</code></td></tr></table></div>
+<p>Loop example: <code>Bill.computeTotal()</code> loops over its purchases, calling <code>getSubtotal()</code> on each Purchase, which calls <code>getUnitPrice()</code> on its Item.</p>
+<pre><code>double computeTotal() {
+    double total = 0;
+    for (Purchase p : purchases) total += p.getSubtotal();   // loop
+    return total;
+}</code></pre></div></details>
+
+<details><summary>6. State diagrams</summary><div>
+<p>At any time an object is in exactly one <b>state</b> (rounded box). Black dot = start, ringed dot = end. A <b>transition</b> is instantaneous and labelled <code>trigger [guard] / action</code>. A state may have <code>entry/</code>, <code>exit/</code> and <code>do/</code> behaviour.</p>
+<p>Traffic light example: <code>RedLight → GreenLight</code> after 30 s, <code>GreenLight → YellowLight</code> after 25 s, <code>YellowLight → RedLight</code> after 5 s. Time-outs are written <code>after(25s)</code>.</p>
+<pre><code>enum Light { RED, GREEN, YELLOW }
+Light next(Light s) {
+    switch (s) {
+        case RED:    return Light.GREEN;    // after(30s)
+        case GREEN:  return Light.YELLOW;   // after(25s)
+        default:     return Light.RED;      // after(5s)
+    }
+}</code></pre></div></details>
+
+<details><summary>7. Activity diagrams</summary><div>
+<p>Used for processes and algorithms. Their strength is <b>concurrency</b>.</p>
+<div class="tw"><table><tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>Rounded box</td><td>An activity</td></tr>
+<tr><td>Diamond</td><td>Decision / merge, with guards like <code>[hasPrereqs]</code></td></tr>
+<tr><td>Fork bar</td><td>One incoming, many outgoing: starts parallel threads</td></tr>
+<tr><td>Join bar</td><td>Many incoming, one outgoing: waits for all</td></tr>
+<tr><td>Rendezvous</td><td>Many in, many out: all in must arrive first</td></tr>
+<tr><td>Swimlane</td><td>Column showing which class performs each activity</td></tr></table></div>
+<p>Example: "Receive registration request" forks into <i>Check prerequisites</i> and <i>Verify course not full</i>; both must pass at the join before <i>Complete registration</i>.</p></div></details>
+
+<details><summary>8. Keeping diagrams consistent</summary><div>
+<div class="tw"><table><tr><th>Check</th><th>Why</th></tr>
+<tr><td>Every sequence message exists as an operation in the class diagram</td><td>Otherwise the design cannot be coded</td></tr>
+<tr><td>Every message needs an association (or parameter) between the two classes</td><td>The sender must be able to reach the receiver</td></tr>
+<tr><td>Each use case has at least one sequence diagram</td><td>Shows how it is realised</td></tr>
+<tr><td>State transitions map to operations of that class</td><td>Events become method calls</td></tr></table></div></div></details>
+</section>
+
+<section class="pane" id="ex1">
+<div class="hero"><h2>Example 1: Class Diagram</h2><p>Static structure of the Course Registration system.</p></div>
+<div class="chips"><span>Type: Structural</span><span>4 classes</span><span>3 associations</span></div>
+<details open><summary>Diagram</summary><div>
+<div class="fig"><svg viewBox="0 0 890 190" role="img" aria-label="Class diagram">
+<g><rect class="b" x="5" y="20" width="190" height="130"/><line class="l" x1="5" x2="195" y1="50" y2="50"/><line class="l" x1="5" x2="195" y1="85" y2="85"/>
+<text class="h" x="100" y="41" text-anchor="middle">Course</text><text x="14" y="72">- name: String</text><text x="14" y="110">+ getPrerequisite()</text></g>
+<g><rect class="b" x="235" y="20" width="190" height="130"/><line class="l" x1="235" x2="425" y1="50" y2="50"/><line class="l" x1="235" x2="425" y1="85" y2="85"/>
+<text class="h" x="330" y="41" text-anchor="middle">CourseSection</text><text x="244" y="72">- capacity: int</text><text x="244" y="110">+ requestToRegister()</text><text x="244" y="131">+ addToRegistrationList()</text></g>
+<g><rect class="b" x="465" y="20" width="190" height="130"/><line class="l" x1="465" x2="655" y1="50" y2="50"/><line class="l" x1="465" x2="655" y1="85" y2="85"/>
+<text class="h" x="560" y="41" text-anchor="middle">Registration</text><text x="474" y="72">- state: State</text><text x="474" y="110">+ cancel()</text></g>
+<g><rect class="b" x="695" y="20" width="190" height="130"/><line class="l" x1="695" x2="885" y1="50" y2="50"/><line class="l" x1="695" x2="885" y1="85" y2="85"/>
+<text class="h" x="790" y="41" text-anchor="middle">Student</text><text x="704" y="72">- name: String</text><text x="704" y="110">+ addToSchedule()</text><text x="704" y="131">+ hasPassedCourse()</text></g>
+<line class="l" x1="195" x2="235" y1="100" y2="100"/><text x="198" y="94">1</text><text x="222" y="94">*</text>
+<line class="l" x1="425" x2="465" y1="100" y2="100"/><text x="428" y="94">1</text><text x="452" y="94">*</text>
+<line class="l" x1="655" x2="695" y1="100" y2="100"/><text x="658" y="94">*</text><text x="684" y="94">1</text>
+</svg></div>
+<p>Each box: name, attributes, operations. <code>-</code> private, <code>+</code> public. One Course has many CourseSections; one Student has many Registrations. Registration links sections and students. A class diagram shows structure only, not who calls whom (see Example 2).</p></div></details>
+
+<details><summary>Use case: ViewCourseSections</summary><div>
+<div class="fig"><svg viewBox="0 0 800 190" role="img" aria-label="Use case diagram">
+<g class="l"><circle cx="60" cy="70" r="13"/><path d="M60 83v36M37 94h46M60 119l-20 30M60 119l20 30"/><circle cx="740" cy="70" r="13"/><path d="M740 83v36M717 94h46M740 119l-20 30M740 119l20 30"/></g>
+<text class="h" x="60" y="168" text-anchor="middle">Student</text><text class="h" x="740" y="168" text-anchor="middle">Registrar</text>
+<rect class="o" x="150" y="8" width="500" height="174"/><text class="h" x="160" y="28">Course Registration System</text>
+<g class="b"><ellipse cx="300" cy="95" rx="100" ry="30"/><ellipse cx="510" cy="95" rx="100" ry="30"/></g>
+<text x="300" y="100" text-anchor="middle">View Course Sections</text><text x="510" y="100" text-anchor="middle">Add Course Section</text>
+<g class="l"><line x1="74" x2="200" y1="90" y2="95"/><line x1="726" x2="610" y1="90" y2="95"/></g>
+</svg></div>
+<div class="tw"><table><tr><th>Field</th><th>Content</th></tr>
+<tr><td>Name / ID</td><td>ViewCourseSections / UC1</td></tr><tr><td>Actors</td><td>Student</td></tr>
+<tr><td>Preconditions</td><td>The system is up and running.</td></tr>
+<tr><td>Flow</td><td>1. Student selects a Course.<br>2. System finds the Course's CourseSections.<br>3. System displays each section with its capacity.</td></tr>
+<tr><td>Postconditions</td><td>No change in the internal state of the system.</td></tr></table></div>
+<p class="note">Class link: Course 1 — * CourseSection is the association this use case navigates.</p></div></details>
+
+<details><summary>Project code: classes and associations</summary><div>
+<pre><code>import java.util.*;
+
+public class Main {
+    static class Course {
+        private final String name; private final Course prerequisite;
+        private final List&lt;CourseSection&gt; sections = new ArrayList&lt;&gt;();   // 1 — *
+        Course(String name, Course prerequisite) { this.name = name; this.prerequisite = prerequisite; }
+        Course getPrerequisite() { return prerequisite; }
+        String getName() { return name; }
+        void addSection(CourseSection s) { sections.add(s); }
+        List&lt;CourseSection&gt; getSections() { return sections; }
+    }
+
+    static class CourseSection {
+        private final int capacity;
+        private final List&lt;Registration&gt; registrations = new ArrayList&lt;&gt;();  // 1 — *
+        CourseSection(int capacity) { this.capacity = capacity; }
+        int getCapacity() { return capacity; }
+        void addToRegistrationList(Registration r) { registrations.add(r); }
+    }
+
+    static class Registration {
+        private final Student student; private final CourseSection section;
+        Registration(Student student, CourseSection section) { this.student = student; this.section = section; }
+    }
+
+    static class Student {
+        private final String name;
+        private final List&lt;Registration&gt; schedule = new ArrayList&lt;&gt;();       // 1 — *
+        Student(String name) { this.name = name; }
+        void addToSchedule(Registration r) { schedule.add(r); }
+    }
+
+    public static void main(String[] args) {            // use case ViewCourseSections
+        Course java1 = new Course("Java I", null);
+        java1.addSection(new CourseSection(30));
+        java1.addSection(new CourseSection(25));
+        for (CourseSection s : java1.getSections())
+            System.out.println(java1.getName() + " section, capacity " + s.getCapacity());
+    }
+}</code></pre>
+<p class="note">Run: <code>javac Main.java &amp;&amp; java Main</code>. Output: two lines, capacity 30 and 25.</p></div></details>
+</section>
+
+<section class="pane" id="ex2">
+<div class="hero"><h2>Example 2: Sequence Diagram</h2><p>How objects collaborate to realise <code>requestToRegister(aStudent)</code>.</p></div>
+<div class="chips"><span>Type: Behavioural</span><span>5 lifelines</span><span>opt fragment</span></div>
+<details open><summary>Diagram</summary><div>
+<div class="fig"><svg viewBox="0 0 900 370" role="img" aria-label="Sequence diagram">
+<g class="h"><rect class="b" x="30" y="8" width="100" height="30"/><text x="80" y="28" text-anchor="middle">:GUI</text>
+<rect class="b" x="190" y="8" width="120" height="30"/><text x="250" y="28" text-anchor="middle">:CourseSection</text>
+<rect class="b" x="370" y="8" width="100" height="30"/><text x="420" y="28" text-anchor="middle">:Course</text>
+<rect class="b" x="530" y="8" width="120" height="30"/><text x="590" y="28" text-anchor="middle">aStudent</text>
+<rect class="b" x="710" y="8" width="140" height="30"/><text x="780" y="28" text-anchor="middle">:Registration</text></g>
+<g class="l d"><line x1="80" x2="80" y1="38" y2="360"/><line x1="250" x2="250" y1="38" y2="360"/><line x1="420" x2="420" y1="38" y2="360"/><line x1="590" x2="590" y1="38" y2="360"/><line x1="780" x2="780" y1="38" y2="360"/></g>
+<g class="l"><line x1="80" x2="248" y1="75" y2="75" marker-end="url(#a)"/><line x1="250" x2="418" y1="110" y2="110" marker-end="url(#a)"/><line x1="250" x2="588" y1="145" y2="145" marker-end="url(#a)"/></g>
+<text x="90" y="68">requestToRegister(aStudent)</text><text x="262" y="103">getPrerequisite()</text><text x="262" y="138">hasPassedCourse(prereq)</text>
+<rect class="o" x="150" y="168" width="690" height="140"/><path class="o" d="M150 168h50v18l-10 8h-40z"/><text class="h" x="160" y="186">opt</text><text x="205" y="190">[hasPrerequisite]</text>
+<g class="l"><line class="d" x1="250" x2="778" y1="215" y2="215" marker-end="url(#a)"/><line x1="780" x2="592" y1="248" y2="248" marker-end="url(#a)"/><line x1="780" x2="252" y1="282" y2="282" marker-end="url(#a)"/><line class="d" x1="250" x2="82" y1="338" y2="338" marker-end="url(#a)"/></g>
+<text x="262" y="208">create</text><text x="610" y="241">addToSchedule()</text><text x="480" y="275">addToRegistrationList()</text>
+</svg></div>
+<p>Time flows downward. Dashed vertical lines are lifelines; solid arrows are calls, dashed arrows are creation or return. The <code>opt</code> frame runs only when <code>[hasPrerequisite]</code> is true. Every message matches an operation of Example 1.</p></div></details>
+
+<details><summary>Use case: RegisterForCourse</summary><div>
+<div class="fig"><svg viewBox="0 0 900 330" role="img" aria-label="Use case diagram">
+<g class="l"><circle cx="70" cy="100" r="14"/><path d="M70 114v40M45 126h50M70 154l-22 34M70 154l22 34"/><circle cx="820" cy="150" r="14"/><path d="M820 164v40M795 176h50M820 204l-22 34M820 204l22 34"/></g>
+<text class="h" x="70" y="208" text-anchor="middle">Student</text><text class="h" x="820" y="258" text-anchor="middle">Registrar</text>
+<rect class="o" x="180" y="10" width="520" height="310"/><text class="h" x="190" y="30">Course Registration System</text>
+<g class="b"><ellipse cx="340" cy="85" rx="105" ry="32"/><ellipse cx="340" cy="195" rx="105" ry="32"/><ellipse cx="590" cy="140" rx="95" ry="32"/><ellipse cx="340" cy="285" rx="105" ry="28"/></g>
+<text x="340" y="90" text-anchor="middle">Register for Course</text><text x="340" y="200" text-anchor="middle">Check Prerequisite</text><text x="590" y="145" text-anchor="middle">Handle Full Section</text><text x="340" y="290" text-anchor="middle">View Schedule</text>
+<g class="l"><line x1="84" x2="236" y1="110" y2="95"/><line x1="84" x2="238" y1="125" y2="280"/><line x1="685" x2="802" y1="145" y2="150"/>
+<line class="d" x1="340" x2="340" y1="117" y2="162" marker-end="url(#a)"/><line class="d" x1="530" x2="415" y1="115" y2="100" marker-end="url(#a)"/></g>
+<text x="350" y="145">«include»</text><text x="455" y="95">«extend»</text>
+</svg></div>
+<div class="tw"><table><tr><th>Field</th><th>Content</th></tr>
+<tr><td>Name / ID</td><td>RegisterForCourse / UC2</td></tr><tr><td>Actors</td><td>Student</td></tr>
+<tr><td>Preconditions</td><td>The Student is logged in; the section exists.</td></tr>
+<tr><td>Flow</td><td>1. Student selects "register" for a section.<br>2. System checks the prerequisite (include Check Prerequisite).<br>3. If the prerequisite is passed and the section is not full:<br>&nbsp;&nbsp;3.1 System creates a Registration.<br>&nbsp;&nbsp;3.2 System adds it to the Student's schedule.<br>4. Else the system tells the Student registration was rejected.</td></tr>
+<tr><td>Alternative flow</td><td>At any time the Student may leave the screen. No change in system state.</td></tr>
+<tr><td>Extension</td><td>Section full: Handle Full Section (Registrar may override).</td></tr>
+<tr><td>Postconditions</td><td>A Registration exists in the Student's schedule, or system state is unchanged.</td></tr></table></div></div></details>
+
+<details><summary>Project code: requestToRegister</summary><div>
+<pre><code>import java.util.*;
+
+public class Main {
+    static class Course {
+        private final Course prerequisite;
+        Course(Course prerequisite) { this.prerequisite = prerequisite; }
+        Course getPrerequisite() { return prerequisite; }
+    }
+
+    static class Student {
+        final String name;
+        final Set&lt;Course&gt; passed = new HashSet&lt;&gt;();
+        final List&lt;Registration&gt; schedule = new ArrayList&lt;&gt;();
+        Student(String name) { this.name = name; }
+        boolean hasPassedCourse(Course c) { return c == null || passed.contains(c); }
+        void addToSchedule(Registration r) { schedule.add(r); }
+    }
+
+    static class Registration {
+        Registration(Student s, CourseSection sec) {
+            s.addToSchedule(this);
+            sec.addToRegistrationList(this);
+        }
+    }
+
+    static class CourseSection {
+        private final Course course; private final int capacity;
+        private final List&lt;Registration&gt; registrations = new ArrayList&lt;&gt;();
+        CourseSection(Course course, int capacity) { this.course = course; this.capacity = capacity; }
+        void addToRegistrationList(Registration r) { registrations.add(r); }
+
+        boolean requestToRegister(Student s) {
+            Course prereq = course.getPrerequisite();                  // getPrerequisite()
+            boolean hasPrerequisite = s.hasPassedCourse(prereq);       // hasPassedCourse(prereq)
+            if (hasPrerequisite &amp;&amp; registrations.size() &lt; capacity) {  // opt [hasPrerequisite]
+                new Registration(s, this);                             // create
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public static void main(String[] args) {            // use case RegisterForCourse
+        Course java1 = new Course(null);
+        CourseSection sec = new CourseSection(new Course(java1), 1);
+        Student a = new Student("A"), b = new Student("B");
+        a.passed.add(java1); b.passed.add(java1);
+        System.out.println("A registered: " + sec.requestToRegister(a));   // true
+        System.out.println("B registered: " + sec.requestToRegister(b));   // false (full)
+    }
+}</code></pre>
+<p class="note">Output: <code>A registered: true</code>, <code>B registered: false</code>.</p></div></details>
+</section>
+
+<section class="pane" id="ex3">
+<div class="hero"><h2>Example 3: State Diagram</h2><p>Life-cycle of one <code>Registration</code> object.</p></div>
+<div class="chips"><span>Type: Behavioural</span><span>2 live states</span><span>3 end states</span></div>
+<details open><summary>Diagram</summary><div>
+<div class="fig"><svg viewBox="0 0 900 270" role="img" aria-label="State diagram">
+<circle class="f" cx="30" cy="110" r="10"/>
+<line class="l" x1="40" x2="68" y1="110" y2="110" marker-end="url(#a)"/>
+<rect class="b" x="70" y="85" width="140" height="50" rx="14"/><text class="h" x="140" y="115" text-anchor="middle">Requested</text>
+<line class="l" x1="210" x2="358" y1="110" y2="110" marker-end="url(#a)"/><text x="215" y="100">[hasPrereq &amp;&amp; notFull]</text>
+<rect class="b" x="360" y="85" width="140" height="50" rx="14"/><text class="h" x="430" y="115" text-anchor="middle">Confirmed</text>
+<line class="l" x1="500" x2="718" y1="110" y2="110" marker-end="url(#a)"/><text x="525" y="100">after(term ends)</text>
+<circle class="l" cx="740" cy="110" r="16"/><circle class="f" cx="740" cy="110" r="9"/><text x="740" y="150" text-anchor="middle">Completed</text>
+<line class="l" x1="140" x2="140" y1="135" y2="196" marker-end="url(#a)"/><text x="150" y="170">[else] / reject</text>
+<circle class="l" cx="140" cy="212" r="16"/><circle class="f" cx="140" cy="212" r="9"/><text x="140" y="250" text-anchor="middle">Rejected</text>
+<line class="l" x1="430" x2="430" y1="135" y2="196" marker-end="url(#a)"/><text x="440" y="170">drop() / cancel</text>
+<circle class="l" cx="430" cy="212" r="16"/><circle class="f" cx="430" cy="212" r="9"/><text x="430" y="250" text-anchor="middle">Cancelled</text>
+</svg></div>
+<p>Black dot = start, rounded box = state, ringed dot = end. Labels follow <code>trigger [guard] / action</code>. Transitions map to operations of Registration.</p></div></details>
+
+<details><summary>Use case: CancelRegistration</summary><div>
+<div class="fig"><svg viewBox="0 0 800 200" role="img" aria-label="Use case diagram">
+<g class="l"><circle cx="60" cy="70" r="13"/><path d="M60 83v36M37 94h46M60 119l-20 30M60 119l20 30"/></g>
+<text class="h" x="60" y="168" text-anchor="middle">Student</text>
+<rect class="o" x="150" y="8" width="560" height="184"/><text class="h" x="160" y="28">Course Registration System</text>
+<g class="b"><ellipse cx="290" cy="90" rx="100" ry="30"/><ellipse cx="560" cy="90" rx="115" ry="30"/></g>
+<text x="290" y="95" text-anchor="middle">Cancel Registration</text><text x="560" y="95" text-anchor="middle">Check Registration State</text>
+<g class="l"><line x1="74" x2="190" y1="90" y2="90"/><line class="d" x1="390" x2="443" y1="90" y2="90" marker-end="url(#a)"/></g>
+<text x="395" y="80">«include»</text>
+</svg></div>
+<div class="tw"><table><tr><th>Field</th><th>Content</th></tr>
+<tr><td>Name / ID</td><td>CancelRegistration / UC3</td></tr><tr><td>Actors</td><td>Student</td></tr>
+<tr><td>Preconditions</td><td>The Student has a Registration.</td></tr>
+<tr><td>Flow</td><td>1. Student selects "drop" on a Registration.<br>2. System checks the state (include Check Registration State).<br>3. If the state is Confirmed, the system sets it to Cancelled.<br>4. Else the system reports that it cannot be dropped.</td></tr>
+<tr><td>Postconditions</td><td>The Registration is Cancelled, or unchanged.</td></tr></table></div></div></details>
+
+<details><summary>Project code: state machine</summary><div>
+<pre><code>public class Main {
+    enum State { REQUESTED, CONFIRMED, REJECTED, CANCELLED, COMPLETED }
+
+    static class Registration {
+        private State state = State.REQUESTED;               // start state
+        State getState() { return state; }
+
+        void evaluate(boolean hasPrereq, boolean notFull) {  // [hasPrereq &amp;&amp; notFull] / [else]
+            if (state != State.REQUESTED) return;
+            state = (hasPrereq &amp;&amp; notFull) ? State.CONFIRMED : State.REJECTED;
+        }
+        void drop() {                                        // drop() / cancel
+            if (state == State.CONFIRMED) state = State.CANCELLED;
+        }
+        void termEnds() {                                    // after(term ends)
+            if (state == State.CONFIRMED) state = State.COMPLETED;
+        }
+    }
+
+    public static void main(String[] args) {                 // use case CancelRegistration
+        Registration r = new Registration();
+        System.out.println(r.getState());   // REQUESTED
+        r.evaluate(true, true);
+        System.out.println(r.getState());   // CONFIRMED
+        r.drop();
+        System.out.println(r.getState());   // CANCELLED
+        r.termEnds();                       // ignored: CANCELLED is an end state
+        System.out.println(r.getState());   // CANCELLED
+    }
+}</code></pre>
+<p class="note">Output: REQUESTED, CONFIRMED, CANCELLED, CANCELLED. Each guard in the diagram is an <code>if</code>; end states ignore all events.</p></div></details>
+</section>
+</main>
+<footer>ICT 3108 · Software Engineering and Project Management · Dept. of ICT, MBSTU<br>Topic: Software Modeling – UML<br>Course Teacher: Dr. Ziaur Rahman · Prepared by: Ishtiak Ahmed Ayon · Built for educational purposes</footer>
+<script>
+const bs=[...document.querySelectorAll('#nav button')],ps=[...document.querySelectorAll('.pane')];
+function show(t){bs.forEach(b=>b.classList.toggle('on',b.dataset.t===t));ps.forEach(p=>p.classList.toggle('on',p.id===t));scrollTo(0,0)}
+bs.forEach(b=>b.onclick=()=>{show(b.dataset.t);history.replaceState(null,'','#'+b.dataset.t)});
+const h=location.hash.slice(1);if(ps.some(p=>p.id===h))show(h);
+</script>
+</body></html>
